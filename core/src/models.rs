@@ -251,6 +251,31 @@ impl Model {
     }
 }
 
+/// Takes the models along to another folder.
+pub fn relocate(from: &Path, to: &Path) -> Result<()> {
+    std::fs::create_dir_all(to).map_err(|e| format!("This folder can't be used: {e}"))?;
+    for model in MODELS.iter().filter(|m| m.is_here(from) && !m.is_here(to)) {
+        let (old, new) = (model.file(from), model.file(to));
+        if std::fs::rename(&old, &new).is_ok() {
+            continue;
+        }
+        // Another disk. Under another name until it's whole.
+        let part = model.part(to);
+        let copied = std::fs::copy(&old, &part).and_then(|_| std::fs::rename(&part, &new));
+        if let Err(e) = copied {
+            let _ = std::fs::remove_file(&part);
+            return Err(format!("{} could not be moved: {e}", model.name));
+        }
+        let _ = std::fs::remove_file(&old);
+    }
+    Ok(())
+}
+
+pub fn space(folder: &Path) -> Option<u64> {
+    // The folder may not have been made yet.
+    folder.ancestors().find(|f| f.exists()).and_then(|f| fs4::available_space(f).ok())
+}
+
 fn fetch(url: &str, size: u64, sha256: &str, part: &Path, stop: &Stop, progress: &dyn Fn(u64)) -> Result<()> {
     let folder = part.parent().ok_or("There is no folder for models.")?;
     std::fs::create_dir_all(folder).map_err(|e| format!("The folder for models could not be made: {e}"))?;
@@ -275,7 +300,7 @@ fn fetch(url: &str, size: u64, sha256: &str, part: &Path, stop: &Stop, progress:
         sum = Sha256::new();
         file.set_len(0).map_err(disk)?;
     }
-    let space = fs4::available_space(folder).unwrap_or(u64::MAX);
+    let space = space(folder).unwrap_or(u64::MAX);
     if space < size - have + 500_000_000 {
         return Err(format!(
             "There isn't enough room on the disk. This needs {:.1} GB and {:.1} GB is free. You can choose another folder for models.",

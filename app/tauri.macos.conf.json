@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "targets": ["dmg"],
+    "resources": { "../engines/out/macos/": "engines/", "../LICENSE": "LICENSE.txt", "../NOTICE": "NOTICE.txt" },
+    "macOS": { "minimumSystemVersion": "13.0", "signingIdentity": "-" }
+  }
+}

@@ -5,10 +5,12 @@ use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
+use crate::awake::Awake;
 use crate::cues::{Cue, Word, from_words};
 use crate::engines::{Card, Engines};
 use crate::languages::{self, Language};
 use crate::listen::{Listener, find_voice};
+use crate::media::Film;
 use crate::models::{self, Family, Fit, Job, Model};
 use crate::store::{Saved, Source, Store};
 use crate::translate::{Translator, spread, whole};
@@ -116,17 +118,19 @@ impl Shop<'_> {
 
     /// Makes every subtitle of an order. What was made before for this film isn't made again.
     pub fn make(&self, order: &Order, stop: &Stop, tell: &dyn Fn(Step)) -> Result<Saved> {
+        let _awake = Awake::new();
         let mut saved = match self.before(order) {
             Some(saved) => saved,
             None => {
+                let found = media::look(self.engines, &order.film)?;
                 let (language, cues, speech) = match order.source {
-                    Source::Subtitles { track } => self.read(order, track)?,
-                    Source::Sound { track } => self.listen(order, track, stop, tell)?,
+                    Source::Subtitles { track } => self.read(order, &found, track)?,
+                    Source::Sound { track } => self.listen(order, &found, track, stop, tell)?,
                 };
                 if cues.is_empty() {
                     return Err("Nobody says anything in this film, as far as this model can hear.".into());
                 }
-                let mut saved = Saved::new(&order.film, order.source.clone(), speech, &language, cues);
+                let mut saved = Saved::new(&order.film, found, order.source.clone(), speech, &language, cues);
                 // Otherwise it would forget that these files are its own.
                 if let Some(old) = self.store.film(&order.film) {
                     saved.files = old.files;
@@ -183,12 +187,9 @@ impl Shop<'_> {
         Ok(())
     }
 
-    fn read(&self, order: &Order, track: u32) -> Result<(String, Vec<Cue>, Option<String>)> {
+    fn read(&self, order: &Order, film: &Film, track: u32) -> Result<(String, Vec<Cue>, Option<String>)> {
         let cues = media::read_subtitles(self.engines, &order.film, track)?;
-        let said = || {
-            let film = media::look(self.engines, &order.film).ok()?;
-            film.subtitles.into_iter().find(|s| s.track == track)?.language
-        };
+        let said = || film.subtitles.iter().find(|s| s.track == track)?.language.clone();
         let guessed = || {
             let text: String = cues.iter().map(|c| c.text.as_str()).collect::<Vec<_>>().join(" ");
             languages::guess(&text).map(|l| l.code.to_string())
@@ -200,13 +201,13 @@ impl Shop<'_> {
     fn listen(
         &self,
         order: &Order,
+        film: &Film,
         track: u32,
         stop: &Stop,
         tell: &dyn Fn(Step),
     ) -> Result<(String, Vec<Cue>, Option<String>)> {
         let model = self.model(Job::Speech);
         let file = self.file(model)?;
-        let film = media::look(self.engines, &order.film)?;
         let sound = film.sounds.iter().find(|s| s.track == track).ok_or("This film has no such sound track.")?;
 
         let spoken = order.spoken.as_deref().and_then(languages::find);
@@ -261,7 +262,10 @@ impl Shop<'_> {
         let mut words: Vec<Word> = Vec::new();
         let mut saved = Instant::now();
         for (i, piece) in pieces.iter().enumerate() {
-            stop.check()?;
+            if stop.asked() {
+                self.store.save_heard(&order.film, &mut heard)?;
+                return Err(crate::STOPPED.into());
+            }
             doing(Stage::Listening, i as f64 / pieces.len() as f64);
             let new = match heard.pieces.iter().find(|(p, _)| p == piece) {
                 Some((_, words)) => words.clone(),

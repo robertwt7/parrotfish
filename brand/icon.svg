@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b4654"/>
+  <g transform="translate(30 79) scale(.885)">
+    <!-- tail -->
+    <path fill="#ff6b7a" d="M150 200 C112 168 84 122 34 104 C22 100 14 112 20 124 C38 164 44 184 44 200 C44 216 38 236 20 276 C14 288 22 300 34 296 C84 278 112 232 150 200Z"/>
+    <!-- fins on the back and the belly -->
+    <path fill="#ffd23f" d="M176 116 C196 62 268 34 348 62 C362 67 362 80 352 90 L330 118Z"/>
+    <path fill="#ffd23f" d="M206 292 C222 336 268 352 316 340 C326 337 327 327 320 319 L300 290Z"/>
+    <!-- body -->
+    <path fill="#19c3b2" d="M116 200 C150 122 226 80 312 80 C386 80 438 118 462 168 C470 185 470 215 462 232 C438 282 386 320 312 320 C226 320 150 278 116 200Z"/>
+    <!-- beak, two halves -->
+    <path fill="#fff6d6" d="M441 137 C470 146 494 166 497 186 C498 194 492 199 484 199 L436 199Z"/>
+    <path fill="#fff6d6" d="M436 207 L472 207 C480 207 485 213 482 221 C475 240 459 255 441 263Z"/>
+    <!-- cheek -->
+    <path fill="#ff6b7a" d="M443 138 C433 168 433 232 443 262 C431 280 416 293 402 300 C376 250 376 150 402 100 C416 107 432 120 443 138Z"/>
+    <!-- eye -->
+    <circle cx="352" cy="158" r="27" fill="#fff"/>
+    <circle cx="359" cy="158" r="15" fill="#073642"/>
+    <!-- its stripes are a subtitle -->
+    <rect x="174" y="202" width="172" height="26" rx="13" fill="#fff"/>
+    <rect x="204" y="242" width="112" height="26" rx="13" fill="#fff"/>
+  </g>
+</svg>

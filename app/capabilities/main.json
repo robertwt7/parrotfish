@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the window may do besides asking for the functions in main.rs: choose files, and know what is dropped on it.",
+  "windows": ["main"],
+  "permissions": ["core:event:default", "core:webview:default", "core:window:default", "dialog:allow-open", "dialog:allow-ask"]
+}

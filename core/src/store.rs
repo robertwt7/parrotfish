@@ -8,6 +8,7 @@ use sha2::{Digest, Sha256};
 
 use crate::Result;
 use crate::cues::{Cue, Word};
+use crate::media::Film;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -38,6 +39,8 @@ pub struct Saved {
     pub film: PathBuf,
     /// Another file with the same name is another film.
     size: u64,
+    /// What is in the file.
+    pub found: Film,
     pub source: Source,
     /// Which model listened.
     pub speech: Option<String>,
@@ -179,10 +182,18 @@ impl Store {
 }
 
 impl Saved {
-    pub fn new(film: &Path, source: Source, speech: Option<String>, language: &str, cues: Vec<Cue>) -> Saved {
+    pub fn new(
+        film: &Path,
+        found: Film,
+        source: Source,
+        speech: Option<String>,
+        language: &str,
+        cues: Vec<Cue>,
+    ) -> Saved {
         Saved {
             film: film.to_owned(),
             size: size(film),
+            found,
             source,
             speech,
             language: language.into(),
@@ -200,6 +211,15 @@ impl Saved {
         }
         let texts = self.translations.get(language)?;
         Some(self.cues.iter().zip(texts).map(|(c, t)| Cue { text: t.clone(), ..c.clone() }).collect())
+    }
+
+    /// Where a copy of the film with its subtitles inside would go.
+    pub fn copy(&self, folder: Option<&Path>) -> PathBuf {
+        let folder = folder.or(self.film.parent()).unwrap_or(Path::new("."));
+        let stem = stem(&self.film);
+        let more = (2..).map(|i| format!("{stem} (subtitles {i}).mkv"));
+        let mut names = std::iter::once(format!("{stem} (subtitles).mkv")).chain(more).map(|n| folder.join(n));
+        names.find(|p| !p.exists()).unwrap_or_default()
     }
 
     /// Writes `Film.en.srt`, where players look for it. Never over a file that isn't ours.
@@ -247,7 +267,7 @@ mod tests {
 
     fn saved(film: &Path) -> Saved {
         let cues = vec![Cue { start: 0, end: 1_000, text: "Go!".into(), sentence: 0 }];
-        Saved::new(film, Source::Sound { track: 1 }, None, "en", cues)
+        Saved::new(film, Film::default(), Source::Sound { track: 1 }, None, "en", cues)
     }
 
     #[test]

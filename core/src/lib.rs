@@ -1,5 +1,6 @@
 //! Everything Parrotfish does, without a window.
 
+pub mod awake;
 pub mod cues;
 pub mod engines;
 pub mod languages;
