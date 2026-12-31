@@ -49,7 +49,7 @@ Say which systems and graphics cards something was really tried on. The README h
 
 The owner runs these. They publish, so an agent doesn't.
 
-1. Under Actions on GitHub, "Release" can be run by hand. It builds both without releasing anything. Do this before the first release, and try the Mac app on a Mac.
+1. Every change to the code on main makes "Release" under Actions build both and start them, without releasing anything. Wait until it is green. The files are at the bottom of its page, so try the Mac app on a Mac.
 2. `make release VERSION=0.1.0` checks everything, tags and pushes, after asking.
 3. GitHub builds both, installs and starts them, and makes the release.
 4. The page on sharkware.dev goes online after that, because its buttons point at the newest release.

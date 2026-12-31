@@ -3,7 +3,18 @@ name: Release
 on:
   push:
     tags: ['v*']
-  # Builds both without releasing anything, to try them.
+    # Builds both and tries them, but releases nothing. The check on Linux never sees the app itself.
+    branches: [main]
+    paths:
+      - app/**
+      - core/**
+      - engines/**
+      - window/**
+      - tools/*.sh
+      - Cargo.*
+      - package.json
+      - yarn.lock
+      - .github/workflows/release.yml
   workflow_dispatch:
 
 permissions:
@@ -16,9 +27,12 @@ env:
 
 jobs:
   check:
+    if: github.ref_type == 'tag'
     uses: ./.github/workflows/check.yml
 
   windows:
+    # A release pushes main and its tag together, and the tag's run builds the same commit.
+    if: github.ref_type == 'tag' || !startsWith(github.event.head_commit.message, 'Release ')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -79,6 +93,8 @@ jobs:
           Stop-Process $app
 
   mac:
+    # A release pushes main and its tag together, and the tag's run builds the same commit.
+    if: github.ref_type == 'tag' || !startsWith(github.event.head_commit.message, 'Release ')
     runs-on: macos-15
     timeout-minutes: 60
     env:
