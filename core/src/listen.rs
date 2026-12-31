@@ -125,17 +125,68 @@ impl Listener {
         Ok(line.words.unwrap_or_default())
     }
 
-    /// What is said in a piece of the film. A model can miss a line between long silences, so where
-    /// there is a voice and no words, it listens to that moment again.
+    /// What is said in a piece of the film.
     pub fn words(&mut self, piece: (i64, i64), language: &str, voice: &Voice) -> Result<Vec<Word>> {
         let mut words = self.once(piece, language)?;
+        // Music or silence before the first word can bring Whisper out of step: it goes in circles, or
+        // forgets full stops and capitals. Then it hears only the parts with a voice.
+        if lost(&words, language) {
+            for part in voice.unheard(piece, &[]) {
+                let again = self.around(part, piece, language)?;
+                if !again.is_empty() && !lost(&again, language) {
+                    words.retain(|w| w.end <= part.0 - 300 || w.start >= part.1 + 300);
+                    words.extend(again);
+                    words.sort_by_key(|w| w.start);
+                }
+            }
+        }
+        // And it can miss a line between long silences.
         let times: Vec<(i64, i64)> = tidy(&words, voice).iter().map(|w| (w.start, w.end)).collect();
-        for (start, end) in voice.unheard(piece, &times) {
-            let around = ((start - 700).max(piece.0), (end + 700).min(piece.1));
-            let more = self.once(around, language)?;
-            words.extend(more.into_iter().filter(|w| w.end > start - 300 && w.start < end + 300));
+        for part in voice.unheard(piece, &times) {
+            words.extend(self.around(part, piece, language)?);
             words.sort_by_key(|w| w.start);
         }
         Ok(words)
+    }
+
+    /// Hears only this part, with a little of what is around it.
+    fn around(&mut self, part: (i64, i64), piece: (i64, i64), language: &str) -> Result<Vec<Word>> {
+        let more = self.once(((part.0 - 700).max(piece.0), (part.1 + 700).min(piece.1)), language)?;
+        Ok(more.into_iter().filter(|w| w.end > part.0 - 300 && w.start < part.1 + 300).collect())
+    }
+}
+
+/// Whether a model lost its way: no full stop or comma in all that text, or the same words over and over.
+fn lost(words: &[Word], language: &str) -> bool {
+    const WITHOUT_STOPS: [&str; 5] = ["th", "lo", "my", "km", "bo"];
+    let text: String = words.iter().map(|w| w.text.as_str()).collect();
+    let flat = !WITHOUT_STOPS.contains(&language)
+        && crate::text::columns(&text) > 50
+        && !text.contains(['.', ',', '?', '!', '…', '。', '、', '，', '？', '！', '؟', '،', '।', '։', '።']);
+    let threes: std::collections::HashSet<_> = words.windows(3).map(|w| [&w[0].text, &w[1].text, &w[2].text]).collect();
+    flat || (words.len() > 24 && threes.len() * 2 < words.len())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn said(text: &str) -> Vec<Word> {
+        text.split_inclusive(' ').map(|w| Word { text: format!(" {}", w.trim()), start: 0, end: 1, p: 1.0 }).collect()
+    }
+
+    #[test]
+    fn notices_when_a_model_is_lost() {
+        assert!(lost(
+            &said("you're a jerk Tom look Celia we have to follow our passions you have your robotics"),
+            "en"
+        ));
+        assert!(!lost(
+            &said("You're a jerk, Tom. Look, Celia, we have to follow our passions. You have your robotics."),
+            "en"
+        ));
+        assert!(lost(&said(&"You don't have to trust me. ".repeat(8)), "en"));
+        assert!(!lost(&said("No! No! No!"), "en"));
+        assert!(!lost(&said("ผมไม่ได้กลัว แต่ว่ามันเป็นเพราะฝันร้ายที่ผมถูกไล่ล่าโดยหุ่นยนต์ตัวใหญ่ยักษ์"), "th"));
     }
 }

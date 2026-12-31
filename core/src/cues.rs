@@ -141,6 +141,12 @@ fn was_said(sentence: &[Word], voice: &Voice) -> bool {
     if !sentence.iter().any(|w| has_letters(&w.text)) {
         return false;
     }
+    // Going in circles, a model puts whole sentences in a fifth of a second. The fastest speakers say
+    // about 25 letters in one.
+    let width = columns(&say(sentence)) as i64;
+    if width >= 20 && end - start < width * 12 {
+        return false;
+    }
     if voice.highest(start, end) >= 30 {
         return true;
     }
@@ -346,6 +352,14 @@ mod tests {
             cues.iter().map(|c| c.text.as_str()).collect::<String>().replace(' ', ""),
             "俺はビビってない。行け！"
         );
+    }
+
+    #[test]
+    fn nobody_speaks_that_fast() {
+        let words = said("I don't know if I'm going to walk this far.", 5_000, 20);
+        assert!(from_words(&words, &everywhere(10_000)).is_empty());
+        let words = said("I don't know if I'm going to walk this far.", 5_000, 150);
+        assert_eq!(from_words(&words, &everywhere(10_000)).len(), 1);
     }
 
     #[test]

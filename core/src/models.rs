@@ -100,7 +100,7 @@ pub const MODELS: &[Model] = &[
         name: "Whisper large-v3",
         maker: "OpenAI",
         license: "MIT",
-        about: "Takes about twice as long as turbo. Worth it for languages that turbo is weaker in, such as Thai and Cantonese.",
+        about: "The largest Whisper. In our test film it heard a little more than turbo, in twice the time. Try it when turbo misses things.",
         page: "https://huggingface.co/openai/whisper-large-v3",
         url: whisper!("ggml-large-v3-q5_0.bin"),
         sha256: "d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1",

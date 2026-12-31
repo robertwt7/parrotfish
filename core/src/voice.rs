@@ -92,7 +92,7 @@ impl Voice {
         let mut together: Vec<(i64, i64)> = Vec::new();
         for run in runs {
             match together.last_mut() {
-                Some(last) if run.0 - last.1 < 2_000 && run.1 - last.0 < 12_000 => last.1 = run.1,
+                Some(last) if run.0 - last.1 < 2_000 => last.1 = run.1,
                 _ => together.push(run),
             }
         }
