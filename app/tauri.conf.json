@@ -31,7 +31,6 @@
     "copyright": "Copyright 2026 Sharkware. Apache 2.0",
     "category": "Video",
     "shortDescription": "Subtitles for your films, made on your own computer",
-    "licenseFile": "../LICENSE",
     "icon": ["icons/32.png", "icons/128.png", "icons/256.png", "icons/icon.icns", "icons/icon.ico"]
   }
 }
