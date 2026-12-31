@@ -36,10 +36,10 @@ export function AddLanguage({
     window.addEventListener('pointerdown', away);
     return () => window.removeEventListener('pointerdown', away);
   }, [open]);
-  useEffect(
-    () => box.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' }),
-    [at, search],
-  );
+  useEffect(() => {
+    // In braces: newer browsers return a promise here, and React would call it when it cleans up.
+    box.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
+  }, [at, search]);
 
   const pick = (code?: string) => {
     if (!code) return;
