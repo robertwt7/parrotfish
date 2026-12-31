@@ -9,12 +9,13 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 mkdir -p dist "$work/disk"
 # On GitHub this is shown on the page of the run.
-tell() { echo "::notice title=$1::$(tr '\n' ' ' <<<"$2" | cut -c1-900)"; }
+tell() { echo "::notice title=$1::$(tr -s '\r\n' ' ' <<<"$2" | cut -c1-900)"; }
 # What went wrong, on the page of the run as well.
 exec 2> >(tee "$work/errors" >&2)
 trap 'sleep 1; echo "::error title=Line $LINENO::$BASH_COMMAND: $(tail -c 700 "$work/errors" | tr "\n" " ")"' ERR
 
 hdiutil attach -nobrowse -mountpoint "$work/disk" "$dmg"
+# This folder is behind a link, as some people's Applications are.
 cp -R "$work/disk/Parrotfish.app" "$work/"
 hdiutil detach -quiet "$work/disk"
 app=$work/Parrotfish.app

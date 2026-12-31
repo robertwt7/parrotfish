@@ -321,6 +321,19 @@ fn page(app: tauri::AppHandle, model: String) -> Result<()> {
     app.opener().open_url(model.page, None::<&str>).map_err(|e| e.to_string())
 }
 
+/// Where the files are that came with the app. On a Mac, Tauri gives up when the way to the app goes
+/// through a link, such as an Applications folder that was moved to another disk.
+#[cfg(target_os = "macos")]
+fn resources(_: &tauri::AppHandle) -> std::io::Result<PathBuf> {
+    let program = std::env::current_exe()?.canonicalize()?;
+    program.parent().unwrap_or(&program).join("../Resources").canonicalize()
+}
+
+#[cfg(not(target_os = "macos"))]
+fn resources(app: &tauri::AppHandle) -> tauri::Result<PathBuf> {
+    app.path().resource_dir()
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
@@ -339,7 +352,7 @@ fn main() {
             // Left by a crash, and as large as the sound of a film.
             let _ = std::fs::remove_dir_all(folder.join("temporary"));
             app.manage(Arc::new(Desk {
-                engines: Engines { folder: app.path().resource_dir()?.join("engines") },
+                engines: Engines { folder: resources(app.handle())?.join("engines") },
                 store: Store { folder },
                 card: OnceLock::new(),
                 memory: memory(),
