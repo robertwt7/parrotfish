@@ -1,0 +1,831 @@
+{
+  "film": "D:\\Films\\Tears of Steel (2012).mkv",
+  "found": {
+    "length": 734042,
+    "picture": true,
+    "sounds": [
+      {
+        "track": 1,
+        "language": null,
+        "title": null,
+        "channels": 6,
+        "center": true,
+        "main": false
+      }
+    ],
+    "subtitles": []
+  },
+  "source": {
+    "kind": "sound",
+    "track": 1
+  },
+  "speech": "whisper-turbo",
+  "language": "en",
+  "cues": [
+    {
+      "start": 22728,
+      "end": 24388,
+      "text": "You're a jerk, Tom.",
+      "sentence": 0
+    },
+    {
+      "start": 24468,
+      "end": 27088,
+      "text": "Look, Celia, we have to follow our passions.",
+      "sentence": 1
+    },
+    {
+      "start": 27168,
+      "end": 30318,
+      "text": "You have your robotics, and I just want to be awesome in space.",
+      "sentence": 2
+    },
+    {
+      "start": 30468,
+      "end": 34388,
+      "text": "Why don't you just admit that you're freaked out by my robot hand?",
+      "sentence": 3
+    },
+    {
+      "start": 34468,
+      "end": 36078,
+      "text": "I'm not freaked out by it.",
+      "sentence": 4
+    },
+    {
+      "start": 37604,
+      "end": 39388,
+      "text": "Alright, fine. I'm freaked out.",
+      "sentence": 5
+    },
+    {
+      "start": 39468,
+      "end": 41348,
+      "text": "I'm having nightmares that I'm being chased by these giant",
+      "sentence": 6
+    },
+    {
+      "start": 41428,
+      "end": 42348,
+      "text": "robotic claws of death and...",
+      "sentence": 6
+    },
+    {
+      "start": 42428,
+      "end": 43678,
+      "text": "Oh, whatever, we're done.",
+      "sentence": 7
+    },
+    {
+      "start": 44368,
+      "end": 45218,
+      "text": "We're done.",
+      "sentence": 8
+    },
+    {
+      "start": 49988,
+      "end": 53738,
+      "text": "Robot's memory synced and locked.",
+      "sentence": 9
+    },
+    {
+      "start": 60868,
+      "end": 62438,
+      "text": "This is pretty freaky.",
+      "sentence": 10
+    },
+    {
+      "start": 117558,
+      "end": 118958,
+      "text": "shouldn't you be down there?",
+      "sentence": 12
+    },
+    {
+      "start": 130988,
+      "end": 133018,
+      "text": "I heard you guys talking last night",
+      "sentence": 13
+    },
+    {
+      "start": 135988,
+      "end": 137818,
+      "text": "It's not my fault, you know",
+      "sentence": 14
+    },
+    {
+      "start": 191460,
+      "end": 192310,
+      "text": "Are you ready?",
+      "sentence": 15
+    },
+    {
+      "start": 192740,
+      "end": 193556,
+      "text": "Of course you're ready.",
+      "sentence": 16
+    },
+    {
+      "start": 193636,
+      "end": 194766,
+      "text": "You're a rock star!",
+      "sentence": 17
+    },
+    {
+      "start": 197220,
+      "end": 198420,
+      "text": "How's it looking, Barley?",
+      "sentence": 18
+    },
+    {
+      "start": 198500,
+      "end": 200506,
+      "text": "We should have about 10 minutes.",
+      "sentence": 19
+    },
+    {
+      "start": 201764,
+      "end": 202926,
+      "text": "Well, that's perfect.",
+      "sentence": 20
+    },
+    {
+      "start": 203316,
+      "end": 204766,
+      "text": "We're only one!",
+      "sentence": 21
+    },
+    {
+      "start": 205124,
+      "end": 207606,
+      "text": "All systems go! Yeah, you, go!",
+      "sentence": 22
+    },
+    {
+      "start": 207716,
+      "end": 208566,
+      "text": "Go!",
+      "sentence": 23
+    },
+    {
+      "start": 209732,
+      "end": 212106,
+      "text": "Move your asses! Go, go, go!",
+      "sentence": 24
+    },
+    {
+      "start": 212686,
+      "end": 215056,
+      "text": "I love it! Come on!",
+      "sentence": 25
+    },
+    {
+      "start": 215136,
+      "end": 215986,
+      "text": "Go!",
+      "sentence": 26
+    },
+    {
+      "start": 222916,
+      "end": 223946,
+      "text": "That's nice.",
+      "sentence": 27
+    },
+    {
+      "start": 224132,
+      "end": 225576,
+      "text": "Nothing to worry about.",
+      "sentence": 28
+    },
+    {
+      "start": 225656,
+      "end": 226506,
+      "text": "Tom!",
+      "sentence": 29
+    },
+    {
+      "start": 230788,
+      "end": 233102,
+      "text": "Tom, there she is.",
+      "sentence": 30
+    },
+    {
+      "start": 233732,
+      "end": 234582,
+      "text": "Now.",
+      "sentence": 31
+    },
+    {
+      "start": 235492,
+      "end": 236602,
+      "text": "You love her.",
+      "sentence": 32
+    },
+    {
+      "start": 237232,
+      "end": 238672,
+      "text": "She's your passion.",
+      "sentence": 33
+    },
+    {
+      "start": 238752,
+      "end": 240862,
+      "text": "Be tender to her.",
+      "sentence": 34
+    },
+    {
+      "start": 241572,
+      "end": 242422,
+      "text": "Be honest.",
+      "sentence": 35
+    },
+    {
+      "start": 243780,
+      "end": 244630,
+      "text": "Be tender.",
+      "sentence": 36
+    },
+    {
+      "start": 245636,
+      "end": 248222,
+      "text": "Remind her what love is.",
+      "sentence": 37
+    },
+    {
+      "start": 292748,
+      "end": 294918,
+      "text": "And action!",
+      "sentence": 38
+    },
+    {
+      "start": 296268,
+      "end": 298378,
+      "text": "Memory override in progress!",
+      "sentence": 39
+    },
+    {
+      "start": 298868,
+      "end": 300658,
+      "text": "You're a jerk, Tom!",
+      "sentence": 40
+    },
+    {
+      "start": 302084,
+      "end": 303106,
+      "text": "Oh, I'm sorry!",
+      "sentence": 41
+    },
+    {
+      "start": 303684,
+      "end": 304534,
+      "text": "Sorry.",
+      "sentence": 42
+    },
+    {
+      "start": 305156,
+      "end": 306006,
+      "text": "Sorry.",
+      "sentence": 43
+    },
+    {
+      "start": 315972,
+      "end": 316886,
+      "text": "Look, Celia.",
+      "sentence": 44
+    },
+    {
+      "start": 318340,
+      "end": 320266,
+      "text": "We have to follow our passions.",
+      "sentence": 45
+    },
+    {
+      "start": 321348,
+      "end": 322766,
+      "text": "You have your robotics.",
+      "sentence": 46
+    },
+    {
+      "start": 325124,
+      "end": 327882,
+      "text": "and I just want to be awesome in space.",
+      "sentence": 47
+    },
+    {
+      "start": 339108,
+      "end": 339872,
+      "text": "Okay, they're coming.",
+      "sentence": 48
+    },
+    {
+      "start": 339952,
+      "end": 342142,
+      "text": "Two minutes left. Two minutes.",
+      "sentence": 49
+    },
+    {
+      "start": 342452,
+      "end": 343882,
+      "text": "Speed up, come.",
+      "sentence": 50
+    },
+    {
+      "start": 344804,
+      "end": 346142,
+      "text": "Viva Cicero!",
+      "sentence": 51
+    },
+    {
+      "start": 346916,
+      "end": 350216,
+      "text": "Why don't you just admit that you're freaked out by my robot hand?",
+      "sentence": 52
+    },
+    {
+      "start": 356836,
+      "end": 357786,
+      "text": "Listen, Celia.",
+      "sentence": 53
+    },
+    {
+      "start": 358084,
+      "end": 358986,
+      "text": "I was young.",
+      "sentence": 54
+    },
+    {
+      "start": 359972,
+      "end": 360816,
+      "text": "And a dick.",
+      "sentence": 55
+    },
+    {
+      "start": 360896,
+      "end": 363086,
+      "text": "But there's no reason to destroy the world.",
+      "sentence": 56
+    },
+    {
+      "start": 365028,
+      "end": 366078,
+      "text": "Why does she do this?",
+      "sentence": 57
+    },
+    {
+      "start": 366884,
+      "end": 368666,
+      "text": "We already tried that one.",
+      "sentence": 58
+    },
+    {
+      "start": 371660,
+      "end": 372690,
+      "text": "Aboard!",
+      "sentence": 59
+    },
+    {
+      "start": 373180,
+      "end": 374030,
+      "text": "Cut!",
+      "sentence": 60
+    },
+    {
+      "start": 377252,
+      "end": 378102,
+      "text": "No!",
+      "sentence": 61
+    },
+    {
+      "start": 380932,
+      "end": 381782,
+      "text": "No!",
+      "sentence": 62
+    },
+    {
+      "start": 383524,
+      "end": 385090,
+      "text": "You broke my heart.",
+      "sentence": 63
+    },
+    {
+      "start": 386116,
+      "end": 386720,
+      "text": "I know.",
+      "sentence": 64
+    },
+    {
+      "start": 386800,
+      "end": 388770,
+      "text": "You forgot me on earth.",
+      "sentence": 65
+    },
+    {
+      "start": 389348,
+      "end": 390198,
+      "text": "I know.",
+      "sentence": 66
+    },
+    {
+      "start": 390468,
+      "end": 392180,
+      "text": "I should just crush you.",
+      "sentence": 67
+    },
+    {
+      "start": 392260,
+      "end": 393110,
+      "text": "I know.",
+      "sentence": 68
+    },
+    {
+      "start": 397092,
+      "end": 397942,
+      "text": "I'm...",
+      "sentence": 69
+    },
+    {
+      "start": 407396,
+      "end": 408330,
+      "text": "I'm sorry.",
+      "sentence": 70
+    },
+    {
+      "start": 410340,
+      "end": 411190,
+      "text": "Good ad-lib.",
+      "sentence": 71
+    },
+    {
+      "start": 419332,
+      "end": 420230,
+      "text": "Not my fault!",
+      "sentence": 72
+    },
+    {
+      "start": 422340,
+      "end": 423190,
+      "text": "it's time.",
+      "sentence": 73
+    },
+    {
+      "start": 428516,
+      "end": 429578,
+      "text": "Quiet, all set.",
+      "sentence": 74
+    },
+    {
+      "start": 429728,
+      "end": 431598,
+      "text": "We're out of time, we're out of time!",
+      "sentence": 75
+    },
+    {
+      "start": 436868,
+      "end": 437718,
+      "text": "You're a man.",
+      "sentence": 76
+    },
+    {
+      "start": 491828,
+      "end": 493678,
+      "text": "Ah, come on!",
+      "sentence": 77
+    },
+    {
+      "start": 503972,
+      "end": 505338,
+      "text": "Memory Ooh! overrated, 90%.",
+      "sentence": 78
+    },
+    {
+      "start": 506468,
+      "end": 508438,
+      "text": "Captain, we have to abort.",
+      "sentence": 79
+    },
+    {
+      "start": 519172,
+      "end": 520602,
+      "text": "The world's changed, Celia.",
+      "sentence": 80
+    },
+    {
+      "start": 535108,
+      "end": 536214,
+      "text": "Maybe we can too.",
+      "sentence": 81
+    },
+    {
+      "start": 537884,
+      "end": 539474,
+      "text": "Memory override complete!",
+      "sentence": 82
+    },
+    {
+      "start": 541220,
+      "end": 542070,
+      "text": "Ugh.",
+      "sentence": 83
+    },
+    {
+      "start": 559108,
+      "end": 559958,
+      "text": "You know,",
+      "sentence": 84
+    },
+    {
+      "start": 561924,
+      "end": 564024,
+      "text": "there is a lesson to be learned from this.",
+      "sentence": 85
+    },
+    {
+      "start": 565988,
+      "end": 567088,
+      "text": "Could have gone worse.",
+      "sentence": 86
+    }
+  ],
+  "translations": {
+    "fr": [
+      "Tu es un connard, Tom.",
+      "Écoute, Celia, il faut suivre nos passions.",
+      "Toi, tu as ta robotique, et moi, je veux juste être génial dans l'espace.",
+      "Pourquoi tu ne reconnais pas simplement que tu es terrorisé par ma main robotique ?",
+      "Je ne suis pas terrorisé par ça.",
+      "D'accord, très bien. Je suis terrorisé.",
+      "J'ai des cauchemars où je suis poursuivi par ces énormes griffes",
+      "robotiques de la mort et...",
+      "Oh, laisse tomber, on en a fini.",
+      "On en a fini.",
+      "La mémoire du robot est synchronisée et verrouillée.",
+      "C'est plutôt flippant.",
+      "Tu ne devrais pas être en bas ?",
+      "J'ai entendu vous parler hier soir",
+      "Ce n'est pas ma faute, tu sais",
+      "Tu es prêt ?",
+      "Bien sûr que tu es prêt.",
+      "Tu es une rock star !",
+      "Qu'en penses-tu, Barley ?",
+      "On devrait avoir environ 10 minutes.",
+      "Eh bien, c'est parfait.",
+      "On n'est qu'un seul !",
+      "Tous les systèmes sont prêts ! Oui, toi, vas-y !",
+      "Allez !",
+      "Bougez-vous le cul ! Allez, allez, allez !",
+      "J'adore ça ! Allez !",
+      "Allez !",
+      "C'est bien.",
+      "Pas de quoi s'inquiéter.",
+      "Tom !",
+      "Tom, la voilà.",
+      "Maintenant.",
+      "Tu l'aimes.",
+      "Elle est ta passion.",
+      "Sois tendre avec elle.",
+      "Sois honnête.",
+      "Sois tendre.",
+      "Rappelle-lui ce qu'est l'amour.",
+      "Et action !",
+      "Écrasement de la mémoire en cours !",
+      "Tu es un connard, Tom !",
+      "Oh, je suis désolé !",
+      "Désolé.",
+      "Désolé.",
+      "Écoute, Celia.",
+      "Nous devons suivre nos passions.",
+      "Tu as ta robotique.",
+      "et je veux juste être incroyable dans l'espace.",
+      "D'accord, ils arrivent.",
+      "Il reste deux minutes. Deux minutes.",
+      "Accélère, viens.",
+      "Vive Cicero !",
+      "Pourquoi tu ne reconnais pas simplement que ma main robotique te fout la trouille ?",
+      "Écoute, Celia.",
+      "J'étais jeune.",
+      "Et un connard.",
+      "Mais il n'y a aucune raison de détruire le monde.",
+      "Pourquoi elle fait ça ?",
+      "On a déjà essayé ça.",
+      "À bord !",
+      "Coupez !",
+      "Non !",
+      "Non !",
+      "Tu m'as brisé le cœur.",
+      "Je sais.",
+      "Tu t'es souvenu de moi sur Terre.",
+      "Je sais.",
+      "Je devrais juste te broyer.",
+      "Je sais.",
+      "Je suis...",
+      "Je suis désolé.",
+      "Bon ad-lib.",
+      "Ce n'est pas ma faute !",
+      "c'est le moment.",
+      "Silence, tout est prêt.",
+      "Nous manquons de temps, nous manquons de temps !",
+      "Tu es un homme.",
+      "Ah, allez !",
+      "Mémoire Ooh ! surévaluée, 90 %.",
+      "Capitaine, nous devons aborter.",
+      "Le monde a changé, Celia.",
+      "Peut-être que nous aussi, on peut.",
+      "Suppression de la mémoire terminée !",
+      "Pff.",
+      "Tu sais.",
+      "il y a une leçon à tirer de tout ça.",
+      "Ça aurait pu être pire."
+    ],
+    "id": [
+      "Kau brengsek, Tom.",
+      "Dengar, Celia, kita harus mengikuti hasrat kita.",
+      "Kau punya robotika-mu, dan aku cuma ingin hebat di luar angkasa.",
+      "Kenapa kau nggak saja mengakui kalau kau ketakutan gara-gara tangan robotku?",
+      "Aku nggak ketakutan sama itu.",
+      "Oke, ya sudah. Aku ketakutan.",
+      "Aku lagi mimpi buruk kalau aku dikejar oleh cakar-cakar robot",
+      "raksasa kematian ini dan...",
+      "Ah, terserahlah, kita selesai.",
+      "Kita selesai.",
+      "Memori robot sudah disinkronkan dan dikunci.",
+      "Ini cukup menyeramkan.",
+      "bukankah seharusnya kamu ada di bawah sana?",
+      "Aku dengar kalian berbicara tadi malam",
+      "Ini bukan salahku, tahu kan",
+      "Kamu siap?",
+      "Tentu saja kamu siap.",
+      "Kamu bintang rock!",
+      "Bagaimana penampilannya, Barley?",
+      "Kita seharusnya punya sekitar 10 menit.",
+      "Yah, itu sempurna.",
+      "Kita cuma satu!",
+      "Semua sistem siap! Ya, kau, maju!",
+      "Maju!",
+      "Ayo gerak cepat! Maju, maju, maju!",
+      "Aku suka banget! Ayo!",
+      "Maju!",
+      "Itu bagus.",
+      "Tidak perlu khawatir.",
+      "Tom!",
+      "Tom, dia di sana.",
+      "Sekarang.",
+      "Kau mencintainya.",
+      "Dia adalah hasratmu.",
+      "Berlaku lembut padanya.",
+      "Jujurlah.",
+      "Berlaku lembut.",
+      "Ingatkan dia apa itu cinta.",
+      "Dan aksi!",
+      "Penggantian memori sedang berlangsung!",
+      "Kau brengsek, Tom!",
+      "Oh, maaf!",
+      "Maaf.",
+      "Maaf.",
+      "Dengar, Celia.",
+      "Kita harus mengikuti hasrat kita.",
+      "Kau punya robotika-mu.",
+      "dan aku cuma ingin hebat di luar angkasa.",
+      "Oke, mereka datang.",
+      "Dua menit tersisa. Dua menit.",
+      "Cepat, ayo.",
+      "Hidup Cicero!",
+      "Kenapa kamu nggak saja mengakui kalau kamu ketakutan sama tangan robotku?",
+      "Dengar, Celia.",
+      "Aku dulu masih muda.",
+      "Dan brengsek.",
+      "Tapi nggak ada alasan buat menghancurkan dunia.",
+      "Kenapa dia melakukan ini?",
+      "Kita sudah mencoba yang itu.",
+      "Naik!",
+      "Potong!",
+      "Tidak!",
+      "Tidak!",
+      "Kau telah mematahkan hatiku.",
+      "Aku tahu.",
+      "Kau melupakan aku di bumi.",
+      "Aku tahu.",
+      "Seharusnya aku menghancurkanmu saja.",
+      "Aku tahu.",
+      "Aku...",
+      "Maaf.",
+      "Improvisasi bagus.",
+      "Bukan salahku!",
+      "waktunya sudah tiba.",
+      "Diam, siap.",
+      "Waktunya habis, waktunya habis!",
+      "Kau seorang pria.",
+      "Ah, ayolah!",
+      "Memory Ooh! terlalu diremehkan, 90%.",
+      "Kapten, kita harus membatalkan.",
+      "Dunia sudah berubah, Celia.",
+      "Mungkin kita juga bisa.",
+      "Penggantian memori selesai!",
+      "Ugh.",
+      "Kau tahu.",
+      "ada pelajaran yang harus dipetik dari ini.",
+      "Bisa saja lebih buruk."
+    ],
+    "ja": [
+      "トム、お前は最低だよ。",
+      "なあ、セリア、俺たちは自分の情熱に従わなきゃいけないんだ。",
+      "お前はロボット工学をやってるし、俺はただ宇宙で最高になりたいだけなんだ。",
+      "俺のロボットの手にビビってるって、そのまま認めちゃえよ？",
+      "別にビビってなんかないよ。",
+      "わかったよ、いいよ。ビビってるよ。",
+      "巨大なロボットの死の爪に追われてるっていう悪夢を見てるんだ、",
+      "それに…",
+      "ああ、もういいや、終わりだ。",
+      "終わりだ。",
+      "ロボットのメモリが同期してロックされた。",
+      "これはかなり不気味だね。",
+      "君は下にいるべきじゃないのか？",
+      "昨夜、君たちが話してるのを聞いたよ",
+      "俺のせいじゃないんだよ、わかるだろ",
+      "準備できた？",
+      "もちろん準備できてるさ。",
+      "君はロックスターだよ！",
+      "どう見える、バーリー？",
+      "10分くらいあるはずだよ。",
+      "まあ、それは完璧だね。",
+      "俺たちはたった一人だ！",
+      "全システムオーケー！よし、お前、行け！",
+      "行け！",
+      "さっさと動け！行け、行け、行け！",
+      "最高だ！さあ、行こう！",
+      "行け！",
+      "それはいいね。",
+      "心配することは何もないよ。",
+      "トム！",
+      "トム、あそこに彼女がいるよ。",
+      "さあ。",
+      "君は彼女を愛しているんだ。",
+      "彼女は君の情熱なんだ。",
+      "彼女に優しくしてやりなさい。",
+      "正直でいなさい。",
+      "優しくしてやりなさい。",
+      "愛とは何かを彼女に思い出させてやりなさい。",
+      "そしてアクション！",
+      "メモリオーバーライド実行中！",
+      "トム、お前って最低だよ！",
+      "ああ、ごめんなさい！",
+      "ごめん。",
+      "ごめん。",
+      "なあ、セリア。",
+      "私たちは自分の情熱に従わなきゃいけないんだ。",
+      "君にはロボット学があるんだから。",
+      "それに、私はただ宇宙で最高になりたいだけなんだ。",
+      "オーケー、来てるよ。",
+      "あと2分。2分だ。",
+      "急げ、来い。",
+      "シケロ万歳！",
+      "俺のロボットの手にビビってるって、素直に認めたらどうだ？",
+      "なあ、セリア。",
+      "若かったんだ。",
+      "それにクソ野郎だった。",
+      "でも、世界を滅ぼす理由なんてない。",
+      "なぜ彼女はこんなことをするんだ？",
+      "その手はもう試したよ。",
+      "乗れ！",
+      "カット！",
+      "いやだ！",
+      "いやだ！",
+      "あなたは私の心を壊した。",
+      "わかってる。",
+      "あなたは地上で私のことを忘れた。",
+      "わかってる。",
+      "ただあなたを押しつぶしてしまえばいいんだ。",
+      "わかってる。",
+      "私は...",
+      "ごめんなさい。",
+      "いい即興だね。",
+      "私のせいじゃない！",
+      "時が来た。",
+      "静かに、準備完了。",
+      "時間がない、時間がない！",
+      "お前は男だな。",
+      "ああ、もういい加減に！",
+      "メモリー オーッ！過大評価、90%。",
+      "艦長、中止しなければなりません。",
+      "世界は変わったんだ、セリア。",
+      "私たちもできるかもしれないね。",
+      "メモリーオーバーライド完了！",
+      "うっ。",
+      "なあ、",
+      "これから学ぶべき教訓があるんだよ。",
+      "もっと悪くなってもおかしくなかったよ。"
+    ]
+  },
+  "files": {
+    "en": {
+      "path": "D:\\Films\\Tears of Steel (2012).en.srt"
+    },
+    "fr": {
+      "path": "D:\\Films\\Tears of Steel (2012).fr.srt"
+    },
+    "id": {
+      "path": "D:\\Films\\Tears of Steel (2012).id.srt"
+    },
+    "ja": {
+      "path": "D:\\Films\\Tears of Steel (2012).ja.srt"
+    }
+  }
+}

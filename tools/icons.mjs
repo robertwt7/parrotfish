@@ -36,7 +36,14 @@ windows.forEach(([size, png], i) => {
 });
 
 const mac = [];
-for (const [kind, size] of [['ic11', 32], ['ic12', 64], ['ic07', 128], ['ic08', 256], ['ic09', 512], ['ic10', 1024]]) {
+for (const [kind, size] of [
+  ['ic11', 32],
+  ['ic12', 64],
+  ['ic07', 128],
+  ['ic08', 256],
+  ['ic09', 512],
+  ['ic10', 1024],
+]) {
   const png = await draw('icon', size, 0.82);
   const part = Buffer.alloc(8);
   part.write(kind);
@@ -52,5 +59,6 @@ const out = new URL('../app/icons/', import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL('icon.ico', out), Buffer.concat([head, ...windows.map(([, png]) => png)]));
 writeFileSync(new URL('icon.icns', out), Buffer.concat([start, all]));
-for (const size of [32, 128, 256]) writeFileSync(new URL(`${size}.png`, out), await draw('icon', size));
+for (const size of [32, 128, 256])
+  writeFileSync(new URL(`${size}.png`, out), await draw('icon', size));
 await browser.close();

@@ -29,6 +29,10 @@ const GAP: i64 = 80;
 const LONGEST: i64 = 6_500;
 const SHORTEST: i64 = 850;
 
+/// Whisper's favourite answers to silence. Believed only where there is a voice.
+const DOUBTFUL: &[&str] =
+    &["thank you", "thanks", "you", "bye", "bye-bye", "谢谢", "ありがとうございました", "gracias", "merci"];
+
 /// What Whisper learned from subtitles on the internet, and says when it hears nothing.
 const NOT_SAID: &[&str] = &[
     "amara.org",
@@ -152,7 +156,8 @@ fn was_said(sentence: &[Word], voice: &Voice) -> bool {
     }
     let sure = sentence.iter().map(|w| w.p).sum::<f32>() / sentence.len() as f32;
     let text = say(sentence).to_lowercase();
-    sure >= 0.9 && !NOT_SAID.iter().any(|n| text.contains(n))
+    let bare = text.trim_matches(|c: char| !c.is_alphanumeric());
+    sure >= 0.9 && !DOUBTFUL.contains(&bare) && !NOT_SAID.iter().any(|n| text.contains(n))
 }
 
 /// "Go! Go! Go!" in quick succession is one subtitle.
@@ -325,7 +330,7 @@ mod tests {
     fn what_nobody_said_is_left_out() {
         let quiet = Voice { chances: vec![0; 1_000], loud: Vec::new() };
         let mut thanks = said("Thank you.", 5_000, 300);
-        thanks.iter_mut().for_each(|w| w.p = 0.8);
+        thanks.iter_mut().for_each(|w| w.p = 0.95);
         assert!(from_words(&thanks, &quiet).is_empty());
         assert_eq!(from_words(&thanks, &everywhere(20_000)).len(), 1);
         assert!(from_words(&said("Subtitles by the Amara.org community", 5_000, 300), &quiet).is_empty());

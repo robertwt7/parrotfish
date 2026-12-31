@@ -230,6 +230,7 @@ impl Saved {
         let folder = folder.or(self.film.parent()).unwrap_or(Path::new("."));
         let ours = |path: &Path| {
             !path.exists()
+                || std::fs::read(path).is_ok_and(|c| c == content.as_bytes())
                 || self
                     .files
                     .get(language)

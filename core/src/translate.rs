@@ -245,7 +245,11 @@ fn clean(text: &str, original: &str) -> String {
     if text.len() > 2 && text.starts_with('"') && text.ends_with('"') && !original.starts_with('"') {
         text = text[1..text.len() - 1].to_string();
     }
-    text
+    // French puts a space before these, and nobody wants a line that is only "!".
+    for mark in ["!", "?", ";", ":", "»", "%"] {
+        text = text.replace(&format!(" {mark}"), &format!("\u{a0}{mark}"));
+    }
+    text.replace("« ", "«\u{a0}")
 }
 
 /// Ten at a time, or fewer when they are long.
@@ -369,6 +373,16 @@ mod tests {
             clean("\"Vierzig Jahre später\" Egal.", "\"Forty years later\" Whatever."),
             "\"Vierzig Jahre später\" Egal."
         );
+    }
+
+    #[test]
+    fn french_marks_stay_with_their_word() {
+        let text = clean("Vous avez vu ça, monsieur le capitaine de ce vaisseau ? Allez !", "Did you see that?");
+        assert!(text.ends_with("vaisseau\u{a0}? Allez\u{a0}!"));
+        let cues = [cue("Did you see that, captain", 0), cue("of this ship? Go!", 0)];
+        let texts = spread(&cues, &BTreeMap::from([(0, text)]));
+        assert!(texts.iter().all(|t| !t.starts_with(['?', '!'])), "{texts:?}");
+        assert!(texts.concat().contains("Allez\u{a0}!"), "{texts:?}");
     }
 
     #[test]

@@ -352,7 +352,7 @@ impl Shop<'_> {
     /// Changes one line, and the file with it.
     pub fn edit(&self, film: &Path, language: &str, line: usize, text: &str) -> Result<Saved> {
         let mut saved = self.store.film(film).ok_or("This film has no subtitles yet.")?;
-        let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+        let text = crate::text::one_line(text);
         if language == saved.language {
             saved.cues.get_mut(line).ok_or("There is no such line.")?.text = text;
         } else {

@@ -96,7 +96,7 @@ pub fn divide(text: &str, shares: &[usize]) -> Vec<String> {
 /// Breaks a subtitle into lines. Two of about the same length look best. More than two only come
 /// back when it doesn't fit.
 pub fn wrap(text: &str) -> Vec<String> {
-    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    let text = one_line(text);
     let limit = limit(&text);
     if columns(&text) <= limit {
         return vec![text];
@@ -135,9 +135,22 @@ pub fn wrap(text: &str) -> Vec<String> {
     lines
 }
 
+/// Without line breaks and doubled spaces. A space that holds two words together stays what it is.
+pub fn one_line(text: &str) -> String {
+    text.split([' ', '\t', '\r', '\n']).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" ")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_mark_is_never_alone_on_a_line() {
+        for width in 0..12 {
+            let text = format!("{} se passe dans la mémoire en cours\u{a0}!", "e".repeat(width));
+            assert!(wrap(&text).iter().all(|l| l.trim() != "!"), "{:?}", wrap(&text));
+        }
+    }
 
     #[test]
     fn short_lines_stay_whole() {

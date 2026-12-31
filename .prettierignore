@@ -1,0 +1,10 @@
+node_modules
+target
+dist
+engines/src
+engines/build
+engines/out
+app/gen
+window/pretend/film.json
+Cargo.lock
+.yarn
