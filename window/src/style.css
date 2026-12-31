@@ -102,11 +102,14 @@ button.link {
   outline-offset: 2px;
 }
 select {
+  appearance: none;
   max-width: 100%;
-  padding: 6px 10px;
+  padding: 6px 34px 6px 12px;
   border: 1px solid #2f7685;
   border-radius: 9px;
-  background: var(--deep);
+  background: var(--deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a9d3d3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    right 12px center / 11px no-repeat;
   text-overflow: ellipsis;
 }
 progress {
@@ -637,8 +640,6 @@ progress::-webkit-progress-value {
   grid-template-columns: 52px 1fr;
   gap: 12px;
   padding: 5px 12px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 34px;
   scroll-margin: 40px;
 }
 .lines[data-two='true'] .line {
@@ -874,4 +875,9 @@ progress::-webkit-progress-value {
       transform: translateX(9%) rotate(1.5deg);
     }
   }
+}
+
+option {
+  background: var(--deep);
+  color: var(--foam);
 }
