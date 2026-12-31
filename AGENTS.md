@@ -26,6 +26,8 @@ A desktop app that listens to films and writes subtitles in many languages, all 
 - The window runs in Edge's WebView2, which is always the newest, and in Safari's WebKit on a Mac, which can be years old. Both have broken it already: a browser method that began to return a promise, which React then called, and `content-visibility`, which makes WebKit miss clicks. Look at `make check-window` in WebKit too when you can.
 - `PARROTFISH_DATA` moves the app's folder, to try things without touching somebody's films and models. `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333` lets Playwright drive the real window on Windows.
 - `core/examples/subtitles.rs` runs a film without a window.
+- `tools/mac-try.sh` is how we know that the Mac app works: GitHub's Mac says a sentence, makes subtitles of it with the app from the .dmg, and reads what the window shows. What it found is on the page of the run, for everybody to see.
+- On a Mac, the programs for its graphics are compiled into `default.metallib` by `engines/build.sh`, for macOS 13. Without that file every start takes seconds longer.
 - The installer has to carry `WebView2Loader.dll`, which Tauri forgets for our compiler. `tools/windows.sh` puts it in and checks.
 - Loading large models makes Windows grow its page file by many gigabytes, on C:.
 - The speech finder is fastest with one thread. With eight it's ten times slower.
@@ -54,7 +56,7 @@ The owner runs these. They publish, so an agent doesn't.
 3. GitHub builds both, installs and starts them, and makes the release.
 4. The page on sharkware.dev goes online after that, because its buttons point at the newest release.
 
-The release notes are the subjects of the commits since the last tag, so write them for the people who use Parrotfish.
+The release notes are `docs/releases/v0.1.0.md`, with the version as its name. Without such a file they are the subjects of the commits since the last tag, so write those for the people who use Parrotfish.
 
 ## Working with the owner
 

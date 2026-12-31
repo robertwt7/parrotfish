@@ -53,7 +53,7 @@ Then drop in a film. Parrotfish says what it has to download first. If your main
 
 ## Where it was tried
 
-Windows 11 with an NVIDIA RTX 3080, and on its processor alone. The Mac app is built and started by GitHub's computers, but nobody has used it on a real Mac yet. The same goes for AMD and Intel cards. If you do, [tell us how it went](https://github.com/robertwt7/parrotfish/issues).
+Windows 11 with an NVIDIA RTX 3080, and on its processor alone. Every version also has to make subtitles in three languages on one of GitHub's Macs, but nobody has used it on a Mac of their own yet. Nobody has tried AMD or Intel cards at all. If you do, [tell us how it went](https://github.com/robertwt7/parrotfish/issues).
 
 ## Building it
 
