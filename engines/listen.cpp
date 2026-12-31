@@ -165,8 +165,8 @@ static int devices() {
 }
 
 /**
- * How likely it is that somebody speaks, in percent, for every 32 ms. What to do with that is
- * decided in Rust. In a film there's music under half of the lines, so silence here proves little.
+ * How likely it is that somebody speaks, in percent, for every 32 ms. And how loud it is, where 100
+ * is as loud as it gets and every 1 less is a decibel. What to do with that is decided in Rust. In a film there's music under half of the lines, so silence here proves little.
  */
 static int speech(const std::string & model, Audio & audio) {
     whisper_vad_context_params params = whisper_vad_default_context_params();
@@ -187,6 +187,14 @@ static int speech(const std::string & model, Audio & audio) {
         out << "{\"from\":" << from * 1000 / RATE << ",\"speech\":[";
         for (int i = 0; i < whisper_vad_n_probs(vad); ++i) {
             out << (i ? "," : "") << (int) std::lround(whisper_vad_probs(vad)[i] * 100);
+        }
+        out << "],\"loud\":[";
+        for (int i = 0; i < whisper_vad_n_probs(vad); ++i) {
+            const size_t begin = (size_t) i * 512, end = std::min(begin + 512, samples.size());
+            double power = 0;
+            for (size_t s = begin; s < end; ++s) power += samples[s] * samples[s];
+            const double db = 10 * std::log10(power / 512 + 1e-10);
+            out << (i ? "," : "") << (int) std::lround(std::max(0.0, 100 + db));
         }
         out << "]}";
         say(out.str());

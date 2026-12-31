@@ -31,6 +31,14 @@ if [ ! -e "src/ffmpeg/.tag-$FFMPEG" ]; then
   touch "src/ffmpeg/.tag-$FFMPEG"
 fi
 
+# Finds where somebody speaks. It's small enough to be part of the app.
+if [ ! -e src/silero.bin ]; then
+  curl -fsSL -o src/silero.part "https://huggingface.co/ggml-org/whisper-vad/resolve/$SILERO/ggml-silero-v6.2.0.bin"
+  if command -v sha256sum >/dev/null; then sum=(sha256sum); else sum=(shasum -a 256); fi
+  echo "$SILERO_SHA256  src/silero.part" | "${sum[@]}" -c - >/dev/null
+  mv src/silero.part src/silero.bin
+fi
+
 # Any processor since 2013 has these. Leaving them out would make everything several times slower.
 x64=(-DGGML_SSE42=ON -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_BMI2=ON -DGGML_FMA=ON -DGGML_F16C=ON)
 common=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.10)
@@ -83,12 +91,13 @@ nice cmake --build "$build/engines" --target engines -j "$jobs"
 # network: it can't send a film anywhere.
 mkdir -p "$build/ffmpeg"
 if [ ! -e "$build/ffmpeg/ffmpeg$dot" ]; then
-  (cd "$build/ffmpeg" && "$here/src/ffmpeg/configure" ${ff[@]+"${ff[@]}"} \
-    --disable-autodetect --disable-network --disable-doc --disable-debug --disable-ffplay \
+  options=(${ff[@]+"${ff[@]}"} --disable-autodetect --disable-network --disable-doc --disable-debug --disable-ffplay \
     --disable-avdevice --disable-encoders --disable-muxers --disable-indevs --disable-outdevs \
     --disable-protocols --enable-protocol=file,pipe,fd \
     --enable-encoder=pcm_s16le,mjpeg,subrip,wrapped_avframe \
-    --enable-muxer=pcm_s16le,wav,image2,image2pipe,mjpeg,srt,null >configure.log &&
+    --enable-muxer=pcm_s16le,wav,image2,image2pipe,mjpeg,srt,matroska,null)
+  echo "${options[*]}" >"$build/ffmpeg/configure.line"
+  (cd "$build/ffmpeg" && "$here/src/ffmpeg/configure" "${options[@]}" >configure.log &&
     nice make -j "$jobs" >make.log 2>&1) || { tail -30 "$build/ffmpeg/"*.log; exit 1; }
 fi
 
@@ -97,4 +106,18 @@ if [ "$system" = windows ]; then strip=llvm-strip; cp "$build/engines/bin/"*.dll
 cp "$build/engines/bin/listen$dot" "$build/engines/bin/llama-server$dot" \
    "$build/ffmpeg/ffmpeg$dot" "$build/ffmpeg/ffprobe$dot" "$out"
 $strip "$out"/*
+cp src/silero.bin "$out"
+
+# What the licenses of these programs ask for: their text, and for ffmpeg how it was built.
+licenses=$out/licenses
+mkdir -p "$licenses"
+cp src/whisper.cpp/LICENSE "$licenses/whisper.cpp.txt"
+cp src/llama.cpp/LICENSE "$licenses/llama.cpp.txt"
+for file in src/llama.cpp/licenses/*; do cp "$file" "$licenses/$(basename "$file").txt"; done
+cp src/ffmpeg/COPYING.LGPLv2.1 "$licenses/ffmpeg.txt"
+{
+  echo "ffmpeg $FFMPEG is a program of its own, under the LGPL 2.1 or later. Its source is at"
+  echo "https://ffmpeg.org/releases/ffmpeg-$FFMPEG.tar.xz, unchanged, and it was configured with:"
+  head -1 "$build/ffmpeg/configure.line"
+} >"$licenses/ffmpeg-source.txt"
 du -sh "$out"
