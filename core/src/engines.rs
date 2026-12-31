@@ -27,6 +27,10 @@ impl Engines {
         let mut command = Command::new(self.path(name));
         command.current_dir(&self.folder).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
         quiet(&mut command);
+        // The programs for a Mac's graphics are compiled for macOS 13, which doesn't know this kind
+        // of number. Without this, ggml would ask for them on newer Macs, and stop.
+        #[cfg(target_os = "macos")]
+        command.env("GGML_METAL_BF16_DISABLE", "1");
         command
     }
 }

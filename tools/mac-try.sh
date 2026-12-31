@@ -21,7 +21,9 @@ hdiutil detach -quiet "$work/disk"
 app=$work/Parrotfish.app
 codesign --verify --deep --strict "$app"
 engines=$app/Contents/Resources/engines
-tell "Graphics" "$("$engines/listen" devices 2>/dev/null)"
+begun=$SECONDS
+card=$(GGML_METAL_BF16_DISABLE=1 "$engines/listen" devices 2>/dev/null)
+tell "Graphics after $((SECONDS - begun)) s" "$card"
 
 say -o "$work/said.wav" --data-format=LEI16@22050 \
   "The train leaves at seven tomorrow morning. Please do not forget to bring the blue umbrella."
@@ -41,11 +43,6 @@ grep -qi umbrella "$work/A film.en.srt"
 grep -qi payung "$work/A film.id.srt"
 test -s "$work/A film.with subtitles.mkv"
 
-PARROTFISH_DATA=$work/data "$app/Contents/MacOS/parrotfish" &
-pid=$!
-sleep 20
-screencapture -x dist/mac-window.png
-kill $pid # fails when it's gone already
 cat >"$work/read.swift" <<'SWIFT'
 import AppKit
 import Vision
@@ -54,7 +51,18 @@ let request = VNRecognizeTextRequest()
 try VNImageRequestHandler(cgImage: picture).perform([request])
 print((request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " | "))
 SWIFT
-shown=$(swift "$work/read.swift" dist/mac-window.png)
-tell "Window" "$shown"
+swiftc -o "$work/read" "$work/read.swift"
+
+PARROTFISH_DATA=$work/data "$app/Contents/MacOS/parrotfish" &
+pid=$!
+begun=$SECONDS
+shown=
+until grep -q "A film" <<<"$shown" || [ $((SECONDS - begun)) -gt 90 ]; do
+  sleep 1
+  screencapture -x dist/mac-window.png
+  shown=$("$work/read" dist/mac-window.png)
+done
+tell "Window after $((SECONDS - begun)) s" "$shown"
+kill $pid # fails when it's gone already
 grep -q "Settings" <<<"$shown"
 grep -q "A film" <<<"$shown"

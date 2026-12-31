@@ -73,8 +73,11 @@ case $system in
     dot=.exe
     ;;
   macos)
+    # The programs for the graphics are compiled here. Otherwise every start would do it, which
+    # takes seconds, and half a minute on a slow Mac.
     cmake -S . -B "$build/engines" "${common[@]}" -DBUILD_SHARED_LIBS=OFF \
-      -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON
+      -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+      -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=OFF -DGGML_METAL_MACOSX_VERSION_MIN=13.0
     ff=(--arch=arm64 --extra-cflags=-mmacosx-version-min=13.0 --extra-ldflags=-mmacosx-version-min=13.0)
     dot=
     ;;
@@ -107,7 +110,10 @@ cp "$build/engines/bin/listen$dot" "$build/engines/bin/llama-server$dot" \
    "$build/ffmpeg/ffmpeg$dot" "$build/ffmpeg/ffprobe$dot" "$out"
 $strip "$out"/*
 # Without its symbols a program has another signature, and a Mac doesn't start one with a wrong one.
-if [ "$system" = macos ]; then codesign --force --sign - "$out"/*; fi
+if [ "$system" = macos ]; then
+  codesign --force --sign - "$out"/*
+  cp "$build/engines/bin/"*.metallib "$out"
+fi
 cp src/silero.bin "$out"
 
 # What the licenses of these programs ask for: their text, and for ffmpeg how it was built.
