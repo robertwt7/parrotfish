@@ -118,19 +118,33 @@ jobs:
         if: steps.engines.outputs.cache-hit != 'true'
       - run: cargo test -p parrotfish-core
       - run: make mac
-      - name: It starts
-        run: |
-          app=target/aarch64-apple-darwin/release/bundle/macos/Parrotfish.app/Contents/MacOS/parrotfish
-          "$app" & sleep 10; kill $!
       - uses: actions/upload-artifact@v4
         with:
           name: mac
           path: dist/Parrotfish-mac.dmg
           if-no-files-found: error
 
+  # From the file that people download: does it hear, translate and show its window?
+  try-mac:
+    needs: mac
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac
+      - run: tools/mac-try.sh Parrotfish-mac.dmg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-window
+          path: dist/mac-window.png
+          if-no-files-found: ignore
+
   release:
     if: github.ref_type == 'tag'
-    needs: [check, windows, try-windows, mac]
+    needs: [check, windows, try-windows, mac, try-mac]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

@@ -1,6 +1,6 @@
 //! Makes subtitles without the window, to try things and to test them.
 //!
-//!   cargo run -p parrotfish-core --example subtitles -- <data folder> <engines folder> <film> [id,fr] [--from en] [--cpu] [--subs] [--pack]
+//!   cargo run -p parrotfish-core --example subtitles -- <data folder> <engines folder> <film> [id,fr] [--from en] [--cpu] [--subs] [--pack] [--download]
 
 use parrotfish_core::engines::Engines;
 use parrotfish_core::store::{Source, Store};
@@ -10,7 +10,7 @@ use parrotfish_core::{Stop, languages, media};
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     let mut flag = |name: &str| args.iter().position(|a| a == name).map(|i| args.remove(i)).is_some();
-    let (cpu, subs, pack) = (flag("--cpu"), flag("--subs"), flag("--pack"));
+    let (cpu, subs, pack, download) = (flag("--cpu"), flag("--subs"), flag("--pack"), flag("--download"));
     let spoken = args.iter().position(|a| a == "--from").map(|i| {
         args.remove(i);
         args.remove(i)
@@ -28,6 +28,14 @@ fn main() {
     };
     let languages = args.get(3).map(|l| l.split(',').map(String::from).collect()).unwrap_or_default();
     let order = Order { film: film.clone(), source, spoken, original: true, languages, again: false };
+    if download {
+        let chosen = store.settings();
+        for id in [chosen.speech, chosen.translation].into_iter().flatten() {
+            let model = parrotfish_core::models::find(&id).expect("a model");
+            println!("downloading {}", model.name);
+            model.download(&store.models(), &Stop::default(), &|_| {}).expect("a download");
+        }
+    }
     let begun = std::time::Instant::now();
     let shop = Shop { engines: &engines, store: &store, card: card.as_ref(), memory: memory() };
     let stage = std::cell::RefCell::new(String::new());
