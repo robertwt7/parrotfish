@@ -104,6 +104,7 @@ fn subtitles_that_are_there_need_no_model() {
         spoken: None,
         original: false,
         languages: vec![],
+        again: false,
     };
     let told = std::cell::Cell::new(0);
     let tell = |s| told.set(told.get() + matches!(s, Step::Lines { .. }) as u32);

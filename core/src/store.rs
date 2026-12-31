@@ -87,6 +87,23 @@ fn read<T: DeserializeOwned>(path: &Path) -> Option<T> {
     serde_json::from_slice(&std::fs::read(path).ok()?).ok()
 }
 
+/// The name of a film without what it ends in. Of `Film.en.srt`, that is `Film`.
+fn stem(film: &Path) -> String {
+    let stem = film.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+    if !is_subtitles(film) {
+        return stem;
+    }
+    match stem.rsplit_once('.') {
+        Some((name, tag)) if !name.is_empty() && crate::languages::from_tag(tag).is_some() => name.into(),
+        _ => stem,
+    }
+}
+
+/// Whether a file is only subtitles.
+pub fn is_subtitles(path: &Path) -> bool {
+    path.extension().is_some_and(|e| ["srt", "vtt", "ass", "ssa"].iter().any(|s| e.eq_ignore_ascii_case(s)))
+}
+
 /// All or nothing, so that a full disk or a crash never leaves half a file.
 fn write(path: &Path, content: &[u8]) -> std::io::Result<()> {
     let mut part = path.as_os_str().to_owned();
@@ -142,6 +159,18 @@ impl Store {
         let _ = std::fs::remove_file(self.folder.join(Self::name(film, "heard")));
     }
 
+    /// Every film that has subtitles and is still where it was, the latest first.
+    pub fn films(&self) -> Vec<Saved> {
+        let files = std::fs::read_dir(self.folder.join("films")).into_iter().flatten().flatten();
+        let mut films: Vec<_> = files
+            .filter(|f| f.path().extension().is_some_and(|e| e == "json"))
+            .filter_map(|f| Some((f.metadata().ok()?.modified().ok()?, read::<Saved>(&f.path())?)))
+            .filter(|(_, saved)| size(&saved.film) == saved.size)
+            .collect();
+        films.sort_by_key(|(when, _)| std::cmp::Reverse(*when));
+        films.into_iter().map(|(_, saved)| saved).collect()
+    }
+
     /// Forgets a film. The subtitles next to it stay.
     pub fn forget(&self, film: &Path) {
         let _ = std::fs::remove_file(self.folder.join(Self::name(film, "json")));
@@ -177,7 +206,7 @@ impl Saved {
     pub fn write_file(&mut self, language: &str, folder: Option<&Path>) -> Result<PathBuf> {
         let cues = self.cues_in(language).ok_or("There are no subtitles in this language.")?;
         let content = crate::srt::write(&cues);
-        let stem = self.film.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+        let stem = stem(&self.film);
         let folder = folder.or(self.film.parent()).unwrap_or(Path::new("."));
         let ours = |path: &Path| {
             !path.exists()
@@ -252,6 +281,14 @@ mod tests {
         std::fs::write(&film, "another film").unwrap();
         assert!(store.film(&film).is_none());
         std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn a_subtitle_file_gives_its_films_name() {
+        assert_eq!(stem(Path::new("/f/The.Film.2012.en.srt")), "The.Film.2012");
+        assert_eq!(stem(Path::new("/f/The.Film.eng.srt")), "The.Film");
+        assert_eq!(stem(Path::new("/f/The.Film.srt")), "The.Film");
+        assert_eq!(stem(Path::new("/f/The.Film.it.mkv")), "The.Film.it");
     }
 
     #[test]

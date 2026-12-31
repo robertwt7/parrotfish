@@ -236,9 +236,12 @@ pub fn find_sentences(cues: &mut [Cue]) {
             let on = now.text.trim_start_matches(['.', '…', ' ', '-']).chars().next().is_some_and(char::is_lowercase);
             let joined =
                 now.start - before.end < 1_000 && !ends_sentence(&before.text) || (before.text.ends_with("...") && on);
+            // "...you have your robotics" is how some mark a new speaker or a new start.
+            let anew =
+                now.text.starts_with("..") && before.text.ends_with([';', ':', ',']) || now.text.starts_with('-');
             // Three are enough. Some files have no full stops at all.
             let many = i >= 3 && cues[i - 3].sentence == sentence;
-            if !joined || many {
+            if !joined || anew || many {
                 sentence += 1;
             }
         }

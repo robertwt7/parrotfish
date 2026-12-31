@@ -27,7 +27,7 @@ fn main() {
         _ => Source::Subtitles { track: found.subtitles[0].track },
     };
     let languages = args.get(3).map(|l| l.split(',').map(String::from).collect()).unwrap_or_default();
-    let order = Order { film: film.clone(), source, spoken, original: true, languages };
+    let order = Order { film: film.clone(), source, spoken, original: true, languages, again: false };
     let begun = std::time::Instant::now();
     let shop = Shop { engines: &engines, store: &store, card: card.as_ref(), memory: memory() };
     let stage = std::cell::RefCell::new(String::new());
@@ -44,7 +44,13 @@ fn main() {
     });
     match made {
         Ok(saved) => {
-            println!("{} lines of {} in {:.1}s", saved.cues.len(), saved.language, begun.elapsed().as_secs_f64())
+            println!("{} lines of {} in {:.1}s", saved.cues.len(), saved.language, begun.elapsed().as_secs_f64());
+            if pack {
+                let files: Vec<_> =
+                    saved.files.iter().filter_map(|(l, w)| Some((languages::find(l)?, w.path.clone()))).collect();
+                let to = film.with_extension("with subtitles.mkv");
+                println!("{:?} {}", media::pack(&engines, &film, &files, &to, &Stop::default(), &|_| {}), to.display());
+            }
         }
         Err(why) => {
             println!("failed: {why}");

@@ -295,6 +295,33 @@ pub fn picture(engines: &Engines, film: &Path, ms: i64, width: u32) -> Option<Ve
     (out.stdout.len() > 100).then_some(out.stdout)
 }
 
+/// A few seconds of the sound, as a WAV file.
+pub fn clip(engines: &Engines, film: &Path, track: u32, from: i64, to: i64) -> Option<Vec<u8>> {
+    const RATE: u32 = 32_000;
+    let seconds = |ms: i64| format!("{:.3}", ms.max(0) as f64 / 1000.0);
+    let out = engines
+        .command("ffmpeg")
+        .args(["-hide_banner", "-nostdin", "-v", "error", "-ss", &seconds(from), "-t", &seconds(to - from), "-i"])
+        .arg(film)
+        .args(["-map", &format!("0:{track}"), "-ac", "1", "-ar", &RATE.to_string(), "-f", "s16le", "pipe:1"])
+        .output()
+        .ok()?;
+    let size = out.stdout.len() as u32;
+    let mut wav = Vec::with_capacity(out.stdout.len() + 44);
+    wav.extend(b"RIFF");
+    wav.extend((36 + size).to_le_bytes());
+    wav.extend(b"WAVEfmt ");
+    wav.extend(16_u32.to_le_bytes());
+    wav.extend([1, 0, 1, 0]);
+    wav.extend(RATE.to_le_bytes());
+    wav.extend((RATE * 2).to_le_bytes());
+    wav.extend([2, 0, 16, 0]);
+    wav.extend(b"data");
+    wav.extend(size.to_le_bytes());
+    wav.extend(out.stdout);
+    (size > 0).then_some(wav)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

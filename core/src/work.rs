@@ -25,6 +25,9 @@ pub struct Order {
     pub original: bool,
     /// The languages to translate into.
     pub languages: Vec<String>,
+    /// Begin again, although there is something already.
+    #[serde(default)]
+    pub again: bool,
 }
 
 /// What is happening, for whoever is watching.
@@ -164,15 +167,12 @@ impl Shop<'_> {
         Ok(saved)
     }
 
-    /// What was made earlier, if it was made in the same way.
+    /// What was made earlier, if it came from the same track. Adding a language never listens again,
+    /// even when another model is chosen now, because somebody may have corrected lines by hand.
     fn before(&self, order: &Order) -> Option<Saved> {
-        let saved = self.store.film(&order.film)?;
+        let saved = self.store.film(&order.film).filter(|_| !order.again)?;
         let same_language = order.spoken.as_ref().is_none_or(|s| *s == saved.language);
-        let same_model = matches!(order.source, Source::Subtitles { .. })
-            || saved.speech.as_deref() == Some(self.model(Job::Speech).id)
-            // Without the model there's nothing better to be had.
-            || !self.model(Job::Speech).is_here(&self.store.models());
-        (saved.source == order.source && same_language && same_model).then_some(saved)
+        (saved.source == order.source && same_language).then_some(saved)
     }
 
     fn write(&self, saved: &mut Saved, language: Option<&str>, tell: &dyn Fn(Step)) -> Result<()> {
@@ -240,6 +240,9 @@ impl Shop<'_> {
         let card = self.card.filter(|c| models::fits_on(model, c));
         let mut listener = Listener::start(self.engines, model, &file, &temporary.0, card)?;
         // What a language is called differs between Whisper and the names of files.
+        if order.again {
+            self.store.forget_heard(&order.film);
+        }
         let mut heard = self
             .store
             .heard(&order.film)
