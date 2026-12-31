@@ -1,0 +1,43 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # A release pushes main and its tag together. The tag's run checks the same commit.
+    if: github.ref_type == 'tag' || !startsWith(github.event.head_commit.message, 'Release ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      # The tests of real sound may not be skipped here.
+      ENGINES: required
+      JOBS: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: sudo apt-get update -q && sudo apt-get install -qy ninja-build nasm
+      - uses: actions/cache@v4
+        id: engines
+        with:
+          path: engines/out
+          key: engines-linux-${{ hashFiles('engines/*') }}
+      - run: engines/build.sh linux
+        if: steps.engines.outputs.cache-hit != 'true'
+      - run: make check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: dist/pictures
+          if-no-files-found: ignore

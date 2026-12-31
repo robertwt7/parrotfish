@@ -254,6 +254,8 @@ impl Shop<'_> {
             heard.speech = model.id.into();
             heard.source = Some(order.source.clone());
             heard.language = match spoken.and_then(|l| l.whisper) {
+                // Only the large ones learned Cantonese. To the small one it's Chinese.
+                Some("yue") if model.heads == Some("small") => "zh".into(),
                 Some(name) => name.into(),
                 None => listener.language(&voice, &pieces, stop)?.unwrap_or_else(|| "auto".into()),
             };

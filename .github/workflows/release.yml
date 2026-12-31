@@ -1,0 +1,142 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  # Builds both without releasing anything, to try them.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The same as on the computer where it was tried. Its checksum is below.
+  MINGW: llvm-mingw-20250402-ucrt-ubuntu-20.04-x86_64
+  MINGW_SHA256: a23248baa1447df94ed14dce07997ab01da45bda74ac5370bbd098ed1c56a362
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      JOBS: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --immutable
+      # Ubuntu's own glslc is too old to know what makes a new NVIDIA card fast.
+      - name: Get the tools
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install --quiet shaderc makensis nasm ninja
+          echo "$HOMEBREW_PREFIX/bin" >> "$GITHUB_PATH"
+          curl -fsSLo "$RUNNER_TEMP/mingw.tar.xz" "https://github.com/mstorsjo/llvm-mingw/releases/download/20250402/$MINGW.tar.xz"
+          echo "$MINGW_SHA256  $RUNNER_TEMP/mingw.tar.xz" | sha256sum -c -
+          tar xJf "$RUNNER_TEMP/mingw.tar.xz" -C "$RUNNER_TEMP"
+          echo "LLVM_MINGW=$RUNNER_TEMP/$MINGW" >> "$GITHUB_ENV"
+      - run: rustup target add x86_64-pc-windows-gnullvm
+      - uses: actions/cache@v4
+        id: engines
+        with:
+          path: engines/out
+          key: engines-windows-${{ hashFiles('engines/*') }}
+      - run: engines/build.sh windows
+        if: steps.engines.outputs.cache-hit != 'true'
+      - run: make installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/Parrotfish-windows.exe
+          if-no-files-found: error
+
+  # Nobody should download what doesn't start.
+  try-windows:
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+      - name: Install it, and ask its engines who they are
+        shell: pwsh
+        run: |
+          Start-Process ./Parrotfish-windows.exe -ArgumentList '/S', '/D=C:\parrotfish' -Wait
+          C:\parrotfish\engines\ffmpeg.exe -hide_banner -version | Select-Object -First 1
+          C:\parrotfish\engines\listen.exe devices
+          if ($LASTEXITCODE) { exit 1 }
+          C:\parrotfish\engines\llama-server.exe --version
+          if ($LASTEXITCODE) { exit 1 }
+          $app = Start-Process C:\parrotfish\parrotfish.exe -PassThru
+          Start-Sleep 10
+          if ($app.HasExited) { throw "It closed by itself, with $($app.ExitCode)" }
+          Stop-Process $app
+
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      ENGINES: required
+      JOBS: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: brew install --quiet ninja
+      - run: rustup target add aarch64-apple-darwin
+      - uses: actions/cache@v4
+        id: engines
+        with:
+          path: engines/out
+          key: engines-macos-${{ hashFiles('engines/*') }}
+      - run: engines/build.sh macos
+        if: steps.engines.outputs.cache-hit != 'true'
+      - run: cargo test -p parrotfish-core
+      - run: make mac
+      - name: It starts
+        run: |
+          app=target/aarch64-apple-darwin/release/bundle/macos/Parrotfish.app/Contents/MacOS/parrotfish
+          "$app" & sleep 10; kill $!
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: dist/Parrotfish-mac.dmg
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [check, windows, try-windows, mac]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The tag and Cargo.toml name the same version
+        run: grep -qx "version = \"${TAG#v}\"" Cargo.toml
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+          pattern: '{windows,mac}'
+      # The page on sharkware.dev links to these two names, so they never change.
+      - name: Make the release, with the commits since the last one
+        run: |
+          last=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true)
+          git log --format='- %s' "${last:+$last..}$TAG" | grep -v '^- Release [0-9]' > notes.md || true
+          (cd files && sha256sum Parrotfish-windows.exe Parrotfish-mac.dmg > SHA256SUMS)
+          gh release create "$TAG" files/Parrotfish-windows.exe files/Parrotfish-mac.dmg files/SHA256SUMS --verify-tag --title "Parrotfish ${TAG#v}" --notes-file notes.md

@@ -106,6 +106,8 @@ if [ "$system" = windows ]; then strip=llvm-strip; cp "$build/engines/bin/"*.dll
 cp "$build/engines/bin/listen$dot" "$build/engines/bin/llama-server$dot" \
    "$build/ffmpeg/ffmpeg$dot" "$build/ffmpeg/ffprobe$dot" "$out"
 $strip "$out"/*
+# Without its symbols a program has another signature, and a Mac doesn't start one with a wrong one.
+if [ "$system" = macos ]; then codesign --force --sign - "$out"/*; fi
 cp src/silero.bin "$out"
 
 # What the licenses of these programs ask for: their text, and for ffmpeg how it was built.

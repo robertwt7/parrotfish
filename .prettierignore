@@ -8,3 +8,5 @@ app/gen
 window/pretend/film.json
 Cargo.lock
 .yarn
+app/icons
+brand

@@ -1,2 +1,26 @@
 Parrotfish
 Copyright 2026 Sharkware
+
+The app comes with programs that others made, each under its own license. Their texts are in the
+folder `engines/licenses` of the app.
+
+  whisper.cpp       MIT             Georgi Gerganov and contributors
+  llama.cpp, ggml   MIT             Georgi Gerganov and contributors
+  ffmpeg            LGPL 2.1+       the FFmpeg developers. A program of its own, unchanged, and
+                                    built without GPL parts. `ffmpeg-source.txt` says how
+  Silero VAD        MIT             Silero Team
+  WebView2Loader    BSD 3-Clause    Microsoft. Windows only
+
+Fonts, under the SIL Open Font License 1.1:
+
+  Atkinson Hyperlegible Next        Braille Institute of America
+  Dela Gothic One                   The Dela Gothic Project Authors
+
+Models are not part of the app. It downloads those you ask for from their makers:
+
+  Whisper           MIT             OpenAI
+  Parakeet TDT v3   CC BY 4.0       NVIDIA
+  Hy-MT3            Apache 2.0      Tencent
+
+The film in the pictures and in `window/pretend` is Tears of Steel:
+(CC) Blender Foundation, mango.blender.org, CC BY 3.0
